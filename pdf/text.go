@@ -23,6 +23,8 @@ import (
 type pdfFont struct {
 	*backend.FontChars
 	*model.FontDict
+
+	font backend.Font // the font first added with this key
 }
 
 func (g *group) SetTextPaint(op backend.PaintOp) {
@@ -52,7 +54,7 @@ func (g *group) DrawText(texts []backend.TextDrawing) {
 		g.stream.SetTextMatrix(mat.A, mat.B, mat.C, mat.D, mat.E, mat.F)
 
 		for _, run := range text.Runs {
-			pf := g.fonts[run.Font]
+			pf := g.fonts[newFontKey(run.Font)]
 			// do not use bitmap fonts
 			useFont := g.cache.fontFiles[run.Font.Origin()].isSupported
 
@@ -120,7 +122,8 @@ func (f pdfFont) newFontDescriptor(font backend.Font, content *model.FontFile) m
 // so caching is advised.
 func (g *group) AddFont(font backend.Font, content []byte) *backend.FontChars {
 	// check the cache
-	if ft, has := g.fonts[font]; has {
+	key := newFontKey(font)
+	if ft, has := g.fonts[key]; has {
 		return ft.FontChars
 	}
 	out := &backend.FontChars{
@@ -129,9 +132,10 @@ func (g *group) AddFont(font backend.Font, content []byte) *backend.FontChars {
 	}
 	// we only initialize the FontDict pointer,
 	// which will be filled later in `writeFonts`
-	g.fonts[font] = pdfFont{
+	g.fonts[key] = pdfFont{
 		FontChars: out,
 		FontDict:  &model.FontDict{},
+		font:      font,
 	}
 
 	origin := font.Origin()
@@ -402,7 +406,8 @@ func newFontFile(fontDesc backend.FontDescription, font pdfFont, content []byte)
 
 // post-process the font used
 func (c *Output) writeFonts() {
-	for bFont, font := range c.cache.fonts {
+	for _, font := range c.cache.fonts {
+		bFont := font.font
 		if len(font.Cmap) == 0 {
 			continue
 		}
