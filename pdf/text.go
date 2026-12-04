@@ -235,7 +235,8 @@ func newFontFile(fontDesc backend.FontDescription, font pdfFont, content []byte)
 			fs.Length1 = len(content)
 		}
 	}
-	fs.Stream = model.Stream{Content: content}
+	// Length1 above is the length of the uncompressed font program
+	fs.Stream = model.NewCompressedStream(content)
 	return fs
 }
 
