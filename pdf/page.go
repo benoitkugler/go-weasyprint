@@ -199,6 +199,10 @@ func (cp *outputPage) AddExternalLink(xMin, yMin, xMax, yMax fl, url string) {
 
 // Add file annotation on the current page
 func (cp *outputPage) AddFileAnnotation(xMin, yMin, xMax, yMax fl, fileID string) {
+	if cp.embeddedFiles[fileID] == nil {
+		// the file could not be embedded (empty, or not fetched)
+		return
+	}
 	rect := model.Rectangle{Llx: xMin, Lly: yMin, Urx: xMax, Ury: yMax}
 	an := model.AnnotationDict{
 		BaseAnnotation: model.BaseAnnotation{

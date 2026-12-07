@@ -992,6 +992,20 @@ func TestAnnotations(t *testing.T) {
 	}
 }
 
+func TestAnnotationsMissingFile(t *testing.T) {
+	defer tu.CaptureLogs().AssertNoLogs(t)
+
+	// Nothing to embed: no annotation
+	pdf := htmlToBytes(t, `
+      <title>Test document</title>
+      <meta charset="utf-8">
+      <a rel="attachment" href="data:,">An empty attachment</a>
+    `)
+	if bytes.Contains(pdf, []byte("FileAttachment")) {
+		t.Fatal("unexpected FileAttachment")
+	}
+}
+
 func TestBleed(t *testing.T) {
 	defer tu.CaptureLogs().AssertNoLogs(t)
 
