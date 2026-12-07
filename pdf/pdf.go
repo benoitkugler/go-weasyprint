@@ -26,12 +26,24 @@ type fontContent struct {
 	isSupported bool
 }
 
+// fontKey identifies a font by value, so that equal fonts
+// share one PDF font even when they are distinct [backend.Font] values
+// (the go-text engine creates a new one for each run of text).
+type fontKey struct {
+	origin text.FontOrigin
+	desc   backend.FontDescription
+}
+
+func newFontKey(font backend.Font) fontKey {
+	return fontKey{origin: font.Origin(), desc: font.Description()}
+}
+
 type cache struct {
 	// global shared cache for image content
 	images map[int]*model.XObjectImage
 
 	// global shared cache for fonts
-	fonts map[backend.Font]pdfFont
+	fonts map[fontKey]pdfFont
 
 	// global shared cache for font files.
 	// The same face may be used at different sizes
@@ -42,7 +54,7 @@ type cache struct {
 func newCache() cache {
 	return cache{
 		images:    make(map[int]*model.XObjectImage),
-		fonts:     make(map[backend.Font]pdfFont),
+		fonts:     make(map[fontKey]pdfFont),
 		fontFiles: make(map[text.FontOrigin]fontContent),
 	}
 }
