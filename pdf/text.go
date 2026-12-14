@@ -84,7 +84,7 @@ func (g *group) DrawText(texts []backend.TextDrawing) {
 func (f pdfFont) newFontDescriptor(font backend.Font, content *model.FontFile) model.FontDescriptor {
 	desc := font.Description()
 
-	hash_ := md5.Sum(fmt.Append(nil, desc.Family, desc.Style, desc.Weight, desc.Size))
+	hash_ := md5.Sum(fmt.Append(nil, desc.Family, desc.Style, desc.Weight))
 	hash := string(hex.EncodeToString(hash_[:]))
 
 	flags := model.Symbolic // since we use a custom char set
