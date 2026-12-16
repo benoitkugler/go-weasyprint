@@ -361,7 +361,30 @@ func (g *group) DrawRasterImage(img backend.RasterImage, width fl, height fl) {
 		g.images[img.ID] = obj
 	}
 
-	g.stream.AddXObjectDims(obj, 0, height, width, -height)
+	// Handle EXIF orientation if present. The stored image is drawn in the unit
+	// square, so apply the orientation while mapping it to the final rectangle.
+	// g's Y axis grows downward.
+	var mat model.Matrix
+	switch img.Orientation {
+	case 2: // Flip horizontal
+		mat = model.Matrix{-width, 0, 0, -height, width, height}
+	case 3: // Rotate 180
+		mat = model.Matrix{-width, 0, 0, height, width, 0}
+	case 4: // Flip vertical
+		mat = model.Matrix{width, 0, 0, height, 0, 0}
+	case 5: // Transpose
+		mat = model.Matrix{0, height, -width, 0, width, 0}
+	case 6: // Rotate 90 CW
+		mat = model.Matrix{0, -height, -width, 0, width, height}
+	case 7: // Transverse
+		mat = model.Matrix{0, -height, width, 0, 0, height}
+	case 8: // Rotate 90 CCW
+		mat = model.Matrix{0, height, width, 0, 0, 0}
+	default: // No EXIF orientation, use standard placement
+		g.stream.AddXObjectDims(obj, 0, height, width, -height)
+		return
+	}
+	g.stream.AddXObjectMat(obj, mat)
 }
 
 // DrawGradient draws the given gradient at the current point.

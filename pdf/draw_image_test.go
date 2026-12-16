@@ -159,8 +159,7 @@ const (
 )
 
 func TestImages(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 
 	for _, data := range [][2]string{
 		{"../resources_test/pattern.svg", centeredImage},
@@ -181,8 +180,7 @@ func TestImages(t *testing.T) {
 }
 
 func TestResizedImages(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	for _, filename := range [...]string{
 		"../resources_test/pattern.svg",
 		"../resources_test/pattern.png",
@@ -200,8 +198,7 @@ func TestResizedImages(t *testing.T) {
 }
 
 func TestImageOverflow(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	assertPixelsEqual(t, centeredImageOverflow, `
       <style>
         @page { size: 8px }
@@ -211,8 +208,7 @@ func TestImageOverflow(t *testing.T) {
 }
 
 func TestSvgSizing(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 
 	for _, data := range []struct {
 		viewbox       string
@@ -252,8 +248,7 @@ func TestSvgSizing(t *testing.T) {
 }
 
 func TestSvgResizing(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 
 	for _, data := range []struct {
 		viewbox       string
@@ -294,8 +289,7 @@ func TestSvgResizing(t *testing.T) {
 }
 
 func TestImagesBlock(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 
 	assertPixelsEqual(t, centeredImage, `
       <style>
@@ -323,8 +317,7 @@ func TestImagesNotFound(t *testing.T) {
 }
 
 func TestImagesNoSrc(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	assertPixelsEqual(t, noImage, `
       <style>
         @page { size: 8px }
@@ -361,8 +354,7 @@ func TestImagesAlt(t *testing.T) {
 }
 
 func TestImagesRepeatTransparent(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	// Test regression: https://github.com/Kozea/WeasyPrint/issues/1440
 	assertPixelsEqual(t, "_\n_\n_", `
       <style>
@@ -373,8 +365,7 @@ func TestImagesRepeatTransparent(t *testing.T) {
 }
 
 func TestImagesNoWidth(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	assertPixelsEqual(t, noImage, `
       <style>
         @page { size: 8px }
@@ -385,8 +376,7 @@ func TestImagesNoWidth(t *testing.T) {
 }
 
 func TestImagesNoHeight(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	assertPixelsEqual(t, noImage, `
       <style>
         @page { size: 8px }
@@ -397,8 +387,7 @@ func TestImagesNoHeight(t *testing.T) {
 }
 
 func TestImagesNoWidthHeight(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	assertPixelsEqual(t, noImage, `
       <style>
         @page { size: 8px }
@@ -409,8 +398,7 @@ func TestImagesNoWidthHeight(t *testing.T) {
 }
 
 func TestImagesPageBreak(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	assertPixelsEqual(t, pageBreak, `
       <style>
         @page { size: 8px; margin: 2px; background: #fff }
@@ -421,8 +409,7 @@ func TestImagesPageBreak(t *testing.T) {
 }
 
 func TestImageRepeatInline(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	// Test regression: https://github.com/Kozea/WeasyPrint/issues/808
 	assertPixelsEqual(t, table, `
       <style>
@@ -445,8 +432,7 @@ func TestImageRepeatInline(t *testing.T) {
 }
 
 func TestImageRepeatBlock(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	// Test regression: https://github.com/Kozea/WeasyPrint/issues/808
 	assertPixelsEqual(t, table, `
       <style>
@@ -469,8 +455,7 @@ func TestImageRepeatBlock(t *testing.T) {
 }
 
 func TestImagesPadding(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	// Regression test: padding used to be ignored on images
 	assertPixelsEqual(t, centeredImage, `
       <style>
@@ -483,8 +468,7 @@ func TestImagesPadding(t *testing.T) {
 }
 
 func TestImagesInInlineBlock(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	// Regression test: this used to cause an exception
 	assertPixelsEqual(t, centeredImage, `
       <style>
@@ -497,8 +481,7 @@ func TestImagesInInlineBlock(t *testing.T) {
 }
 
 func TestImagesTransparentText(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	// Test regression: https://github.com/Kozea/WeasyPrint/issues/2131
 	assertPixelsEqual(t, centeredImage, `<style>
         @page { size: 8px }
@@ -510,8 +493,7 @@ func TestImagesTransparentText(t *testing.T) {
 }
 
 func TestImagesSharedPattern(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	// The same image is used in a repeating background,
 	// then in a non-repating <img>.
 	// If Pattern objects are shared carelessly, the image will be repeated.
@@ -540,8 +522,7 @@ func TestImagesSharedPattern(t *testing.T) {
 }
 
 func TestImageResolution(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 
 	ref := `
             <style>@page { size: 20px; margin: 2px; background: #fff }</style>
@@ -568,8 +549,7 @@ func TestImageResolution(t *testing.T) {
 }
 
 func TestImageCover(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	assertPixelsEqual(t, coverImage, `
       <style>
         @page { size: 8px }
@@ -580,8 +560,7 @@ func TestImageCover(t *testing.T) {
 }
 
 func TestImageContain(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	assertPixelsEqual(t, centeredImage, `
       <style>
         @page { size: 8px }
@@ -592,8 +571,7 @@ func TestImageContain(t *testing.T) {
 }
 
 func TestImageNone(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	assertPixelsEqual(t, centeredImage, `
       <style>
         @page { size: 8px }
@@ -604,8 +582,7 @@ func TestImageNone(t *testing.T) {
 }
 
 func TestImageScaleDown(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	assertPixelsEqual(t, centeredImage, `
       <style>
         @page { size: 8px }
@@ -616,8 +593,7 @@ func TestImageScaleDown(t *testing.T) {
 }
 
 func TestImagePosition(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	assertPixelsEqual(t, centeredImage, `
       <style>
         @page { size: 8px }
@@ -629,8 +605,7 @@ func TestImagePosition(t *testing.T) {
 }
 
 func TestImagesBorder(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	assertPixelsEqual(t, borderImage, `
       <style>
         @page { size: 8px }
@@ -641,8 +616,7 @@ func TestImagesBorder(t *testing.T) {
 }
 
 func TestImagesBorderAbsolute(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	assertPixelsEqual(t, borderImage, `
       <style>
         @page { size: 8px }
@@ -653,11 +627,7 @@ func TestImagesBorderAbsolute(t *testing.T) {
 }
 
 func TestImageExif(t *testing.T) {
-	// FIXME: for now, we do not support
-	// image with exif orientation flag (https://github.com/benoitkugler/webrender/issues/1)
-	t.Skip()
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	assertSameRendering(t,
 		`
             <style>@page { size: 10px }</style>
@@ -671,9 +641,27 @@ func TestImageExif(t *testing.T) {
 	)
 }
 
+// TestImageExifAllOrientations verifies that every EXIF orientation (1-8)
+// normalizes to the same upright rendering. The stored image is a non-symmetric
+// 7x10 3-color grid, so orientations 5-8 also exercise the intrinsic
+// width/height swap in newRasterImage.
+func TestImageExifAllOrientations(t *testing.T) {
+	defer tu.CaptureLogs().AssertNoLogs(t)
+	ref := `
+        <style>@page { size: 10px }</style>
+        <img style="display: block" src="../resources_test/exif-orient-01.jpg">
+    `
+	for n := 2; n <= 8; n++ {
+		got := fmt.Sprintf(`
+            <style>@page { size: 10px }</style>
+            <img style="display: block" src="../resources_test/exif-orient-%02d.jpg">
+        `, n)
+		assertSameRendering(t, ref, got, 25)
+	}
+}
+
 func TestImageExifImageOrientation(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	assertSameRendering(t,
 		`
             <style>@page { size: 10px }</style>
@@ -689,8 +677,7 @@ func TestImageExifImageOrientation(t *testing.T) {
 }
 
 func TestImageExifImageOrientationKeepFormat(t *testing.T) {
-	capt := tu.CaptureLogs()
-	defer capt.AssertNoLogs(t)
+	defer tu.CaptureLogs().AssertNoLogs(t)
 	// Regression test for https://github.com/Kozea/WeasyPrint/issues/1755
 	pdf := htmlToBytes(t,
 		`
