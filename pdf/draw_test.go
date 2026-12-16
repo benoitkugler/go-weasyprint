@@ -64,7 +64,8 @@ func pdfToColor(img image.Image) (color.RGBA, error) {
 	return col, nil
 }
 
-// convert a PDF file to an image using Ghostscript
+// pdfToImageOneShot converts a PDF file to an image using a fresh
+// Ghostscript invocation.
 func pdfToImage(f *os.File, zoom float64) (image.Image, error) {
 	const (
 		resolution   = 96.
