@@ -16,7 +16,7 @@ import (
 	ot "github.com/go-text/typesetting/font/opentype"
 )
 
-var fontconfig text.FontConfiguration
+var fontconfig *text.FontConfigurationGotext
 
 func init() {
 	logger.ProgressLogger.SetOutput(io.Discard)

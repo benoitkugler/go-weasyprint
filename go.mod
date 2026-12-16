@@ -6,7 +6,7 @@ toolchain go1.24.1
 
 require (
 	github.com/benoitkugler/pdf v0.0.18
-	github.com/benoitkugler/webrender v0.0.17
+	github.com/benoitkugler/webrender v0.0.18
 	github.com/go-text/typesetting v0.3.6-0.20261215131942-20ef50aa8fa7
 )
 

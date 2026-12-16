@@ -27,7 +27,7 @@ type pdfFont struct {
 
 func (g *group) SetTextPaint(op backend.PaintOp) {
 	doFill := op&(backend.FillEvenOdd|backend.FillNonZero) != 0
-	doStroke := op&(backend.Stroke) != 0
+	doStroke := op&backend.Stroke != 0
 
 	var tr uint8
 	if doFill && doStroke {
@@ -54,7 +54,7 @@ func (g *group) DrawText(texts []backend.TextDrawing) {
 		for _, run := range text.Runs {
 			pf := g.fonts[run.Font]
 			// do not use bitmap fonts
-			useFont := g.cache.fontFiles[run.Font.Origin()].isSupported
+			useFont := g.cache.fontFiles[run.Font.Origin].isSupported
 
 			if useFont {
 				g.stream.SetFontAndSize(pdfFonts.BuiltFont{Meta: pf.FontDict}, text.FontSize)
@@ -81,7 +81,7 @@ func (g *group) DrawText(texts []backend.TextDrawing) {
 	}
 }
 
-func (f pdfFont) newFontDescriptor(font backend.Font, content *model.FontFile) model.FontDescriptor {
+func (f pdfFont) newFontDescriptor(font *text.Font, content *model.FontFile) model.FontDescriptor {
 	desc := font.Description()
 
 	hash_ := md5.Sum(fmt.Append(nil, desc.Family, desc.Style, desc.Weight))
@@ -118,7 +118,7 @@ func (f pdfFont) newFontDescriptor(font backend.Font, content *model.FontFile) m
 // an object used to store associated metadata.
 // This method will be called several times with the same `face` argument,
 // so caching is advised.
-func (g *group) AddFont(font backend.Font, content []byte) *backend.FontChars {
+func (g *group) AddFont(font *text.Font, content []byte) *backend.FontChars {
 	// check the cache
 	if ft, has := g.fonts[font]; has {
 		return ft.FontChars
@@ -134,7 +134,7 @@ func (g *group) AddFont(font backend.Font, content []byte) *backend.FontChars {
 		FontDict:  &model.FontDict{},
 	}
 
-	origin := font.Origin()
+	origin := font.Origin
 	// until then, we store the content
 	if _, ok := g.fontFiles[origin]; !ok {
 		g.fontFiles[origin] = fontContent{
@@ -214,7 +214,7 @@ func isSupportedFont(content []byte) bool {
 	return hasValidGlyf || hasCff || hasBitmap
 }
 
-func newFontFile(fontDesc backend.FontDescription, font pdfFont, content []byte) *model.FontFile {
+func newFontFile(fontDesc text.FontMeta, font pdfFont, content []byte) *model.FontFile {
 	fs := &model.FontFile{}
 	if fontDesc.IsOpentype {
 		// subset the font
@@ -408,7 +408,7 @@ func (c *Output) writeFonts() {
 			continue
 		}
 
-		content := c.cache.fontFiles[bFont.Origin()]
+		content := c.cache.fontFiles[bFont.Origin]
 		// PDF readers do not support bitmap fonts
 		if !content.isSupported {
 			continue

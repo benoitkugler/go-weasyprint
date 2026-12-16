@@ -8,7 +8,7 @@ import (
 
 // LoadTestFontConfig loads the font index in [cacheDir],
 // creating it if needed.
-func LoadTestFontConfig(cacheDir string) (text.FontConfiguration, error) {
+func LoadTestFontConfig(cacheDir string) (*text.FontConfigurationGotext, error) {
 	fm := fontscan.NewFontMap(nil)
 	err := fm.UseSystemFonts(cacheDir)
 	if err != nil {

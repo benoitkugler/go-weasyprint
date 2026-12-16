@@ -2,8 +2,8 @@ github.com/benoitkugler/pdf v0.0.18 h1:sFYgRhNkx295rfEnuM9mEpZMEfT1DlEDXaM6YrPRI
 github.com/benoitkugler/pdf v0.0.18/go.mod h1:r6/Weo/I6C80KgkJhnfbvlIygvj2sl/rWcTPWJdbfMs=
 github.com/benoitkugler/pstokenizer v1.0.1 h1:3+18uif4Dg4+w84AmkWPKOujhPKbLnkgxP1eb/KtiGg=
 github.com/benoitkugler/pstokenizer v1.0.1/go.mod h1:l1G2Voirz0q/jj0TQfabNxVsa8HZXh/VMxFSRALWTiE=
-github.com/benoitkugler/webrender v0.0.17 h1:b2mBz44Gb0NNt4yqX1DO186zw0JCwMJYzx8JwJWu+nQ=
-github.com/benoitkugler/webrender v0.0.17/go.mod h1:oygqNFq/kGKvyYyF9RCUCzDV2CGqaExdw2fQI0VVEog=
+github.com/benoitkugler/webrender v0.0.18 h1:F0dgNjp0wmp0e/MnvSGPcVu7G+XDjvD4x8MvBQhsp0A=
+github.com/benoitkugler/webrender v0.0.18/go.mod h1:oygqNFq/kGKvyYyF9RCUCzDV2CGqaExdw2fQI0VVEog=
 github.com/go-text/typesetting v0.3.6-0.20261215131942-20ef50aa8fa7 h1:Un6IVPf+CEfiJDpRPEOfzxaLcVNmMjA/jZ/ICH5Ceeg=
 github.com/go-text/typesetting v0.3.6-0.20261215131942-20ef50aa8fa7/go.mod h1:pYi2/IwM3pS/mJbB1xGZpca3vzy6N6Zo9ZPfQKtdKzo=
 github.com/go-text/typesetting-utils v0.0.0-20261009215314-bb530f4842f3 h1:KResIOnpMBFzipNLItjFgCoby7E3EjY/ZZC5u0dgSgo=

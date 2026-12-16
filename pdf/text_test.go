@@ -20,27 +20,15 @@ import (
 	"github.com/go-text/typesetting/font"
 )
 
-type testFontWithoutSize struct{}
-
-func (testFontWithoutSize) Origin() text.FontOrigin {
-	return text.FontOrigin(font.FontID{File: "font-file"})
-}
-
-func (testFontWithoutSize) Description() backend.FontDescription {
-	return backend.FontDescription{
-		Family: "NotoSerif",
-		Style:  text.FSty_Normal,
-		Weight: 100,
-	}
-}
-
 func TestNewFontDescriptorHash(t *testing.T) {
 	f := pdfFont{FontChars: &backend.FontChars{Cmap: make(map[backend.GID][]rune)}}
-	backendFont := testFontWithoutSize{}.Description()
-	desc := f.newFontDescriptor(testFontWithoutSize{}, &model.FontFile{})
 
-	hash := md5.Sum(fmt.Append(nil, backendFont.Family, backendFont.Style, backendFont.Weight))
-	expectedFontName := model.ObjName(string(hex.EncodeToString(hash[:])) + "+NotoSerif")
+	fo := text.NewFont(font.NewFace(&font.Font{}), font.FontID{File: "font-file"})
+	meta := fo.Description()
+	desc := f.newFontDescriptor(fo, &model.FontFile{})
+
+	hash := md5.Sum(fmt.Append(nil, meta.Family, meta.Style, meta.Weight))
+	expectedFontName := model.ObjName(string(hex.EncodeToString(hash[:])) + "+" + meta.Family)
 	if desc.FontName != expectedFontName {
 		t.Fatalf("expected font name %q, got %q", expectedFontName, desc.FontName)
 	}
@@ -130,7 +118,7 @@ func TestFontFileCompressed(t *testing.T) {
 	content, err := os.ReadFile("../resources_test/weasyprint.otf")
 	tu.AssertNoErr(t, err)
 
-	fs := newFontFile(backend.FontDescription{}, pdfFont{FontChars: &backend.FontChars{}}, content)
+	fs := newFontFile(text.FontMeta{}, pdfFont{FontChars: &backend.FontChars{}}, content)
 	if !reflect.DeepEqual(fs.Filter, model.Filters{{Name: model.Flate}}) {
 		t.Fatalf("expected a compressed font file, got filter %v", fs.Filter)
 	}

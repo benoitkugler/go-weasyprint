@@ -31,7 +31,7 @@ type cache struct {
 	images map[int]*model.XObjectImage
 
 	// global shared cache for fonts
-	fonts map[backend.Font]pdfFont
+	fonts map[*text.Font]pdfFont
 
 	// global shared cache for font files.
 	// The same face may be used at different sizes
@@ -42,7 +42,7 @@ type cache struct {
 func newCache() cache {
 	return cache{
 		images:    make(map[int]*model.XObjectImage),
-		fonts:     make(map[backend.Font]pdfFont),
+		fonts:     make(map[*text.Font]pdfFont),
 		fontFiles: make(map[text.FontOrigin]fontContent),
 	}
 }
